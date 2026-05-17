@@ -1,0 +1,29 @@
+力扣-2379-得到k个黑块的最少涂色次数（动态窗口）
+class Solution {
+public:
+    int minimumRecolors(string blocks, int k) {
+        int n = blocks.length();
+        int whiteCount = 0;  // 记录当前窗口中的白色方块数量
+        // 计算第一个长度为 k 的窗口中 'W' 的数量
+        for (int i = 0; i < k; ++i) {
+            if (blocks[i] == 'W') {
+                whiteCount++;
+            }
+        }
+        // 设置初始的最小值
+        int minRecolors = whiteCount;
+        // 滑动窗口，从第 k 个元素开始，依次向右移动
+        for (int i = k; i < n; ++i) {
+            // 移动窗口，去掉左边的元素，加入右边的元素
+            if (blocks[i - k] == 'W') {
+                whiteCount--;  // 左边出去一个白色
+            }
+            if (blocks[i] == 'W') {
+                whiteCount++;  // 右边进来一个白色
+            }
+            // 更新最小值
+            minRecolors = min(minRecolors, whiteCount);
+        }
+        return minRecolors;
+    }
+};

@@ -1,0 +1,23 @@
+力扣 1572.矩阵对角线元素之和
+#include <vector>
+using namespace std;
+
+class Solution {
+public:
+    int diagonalSum(vector<vector<int>>& mat) {
+        int n = mat.size(); // 获取矩阵的阶数
+        int sum = 0;
+
+        for (int i = 0; i < n; ++i) {
+            sum += mat[i][i]; // 主对角线元素
+            sum += mat[i][n - 1 - i]; // 副对角线元素
+        }
+
+        // 如果是奇数阶的方阵，减去中心元素（重复计算）
+        if (n % 2 == 1) {
+            sum -= mat[n / 2][n / 2];
+        }
+
+        return sum;
+    }
+};

@@ -1,0 +1,24 @@
+力扣-二叉树搜索树中得到最小绝对差
+
+class Solution {
+public:
+    vector<int>res;
+    void inorder(TreeNode *root)
+    {
+        if(!root)return;
+        inorder(root->left);
+        res.push_back(root->val);
+        inorder(root->right);
+    }
+    int getMinimumDifference(TreeNode* root) {
+        res.clear();
+        inorder(root);
+        if(res.size()<2)return 0;
+        int Min=INT_MAX;
+        for(int i=1;i<res.size();++i)
+        {
+            Min=min(Min,res[i]-res[i-1]);
+        }
+        return Min;
+    }
+};

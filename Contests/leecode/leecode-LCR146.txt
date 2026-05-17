@@ -1,0 +1,41 @@
+力扣-LCR146-螺旋数组 
+class Solution {
+public:
+    vector<int> spiralArray(vector<vector<int>>& array) {
+        vector<int> ans;
+        if (array.empty()) return ans; // 检查空数组
+        int m = array.size(), n = array[0].size();
+        int top = 0, bottom = m - 1, left = 0, right = n - 1;
+
+        while (top <= bottom && left <= right) {
+            // 从左到右
+            for (int i = left; i <= right; ++i) {
+                ans.push_back(array[top][i]);
+            }
+            top++;
+
+            // 从上到下
+            for (int i = top; i <= bottom; ++i) {
+                ans.push_back(array[i][right]);
+            }
+            right--;
+
+            if (top <= bottom) {
+                // 从右到左
+                for (int i = right; i >= left; --i) {
+                    ans.push_back(array[bottom][i]);
+                }
+                bottom--;
+            }
+
+            if (left <= right) {
+                // 从下到上
+                for (int i = bottom; i >= top; --i) {
+                    ans.push_back(array[i][left]);
+                }
+                left++;
+            }
+        }
+        return ans;
+    }
+};

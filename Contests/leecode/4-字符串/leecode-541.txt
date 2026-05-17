@@ -1,0 +1,26 @@
+力扣-541-反转字符串II（两种方法）
+class Solution {
+public:
+    string reverseStr(string s, int k) {
+        int n = s.size();
+        for (int i = 0; i < n; i += 2 * k) {
+            int start = i;
+            int end = std::min(i + k, n) - 1; // 确保不会超出字符串的长度
+            std::reverse(s.begin() + start, s.begin() + end + 1); // 反转子串
+        }
+        return s;
+    }
+};
+
+class Solution {
+public:
+    string reverseStr(string s, int k) {
+        int n = s.size();
+        for (int i = 0; i < n; i += 2 * k) {
+            int start = i;
+            int end = std::min(i + k, n) - 1; // 确保不会超出字符串的长度
+            std::reverse(s.begin() + start, s.begin() + end + 1); // 反转子串
+        }
+        return s;
+    }
+};

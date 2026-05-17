@@ -1,0 +1,21 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int c;
+    cin >> c;
+    // 遍历可能的a值
+    for (int a = 1; a < c; a++)
+    {
+        // 计算b的值
+        int b = sqrt(c * c - a * a);
+        // 检查b是否为整数
+        if (b * b == c * c - a * a)
+        {
+            cout << a << " " << b << endl;
+            return 0;
+        }
+    }
+    return 0;
+}

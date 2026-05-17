@@ -1,0 +1,25 @@
+力扣-1343-求大小为 K 且平均值大于等于阈值的子数组数目（滑窗）
+class Solution {
+    public: int numOfSubarrays(vector<int>& arr, int k, int threshold) 
+    {
+        int th = threshold * k;
+        int num = 0,res = 0;
+        for(int i = 0;i<arr.size();i++)
+        {
+            //入
+            num += arr[i];
+            //统计初始长度为k的子数组和，因为下标是从0开始，故i等于k-1时，长度就为k了
+            if(i<k-1){
+                continue;
+            }
+            //更新
+            if(num>=th){
+                res++;
+            }
+            //出
+            num -= arr[(i-k)+1];
+        }
+        return res;
+    }
+};
+

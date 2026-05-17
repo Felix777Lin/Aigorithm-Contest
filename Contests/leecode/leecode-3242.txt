@@ -1,0 +1,42 @@
+力扣打卡-32442-相邻元素求和
+class NeighborSum {
+private:
+    vector<vector<int>>& grid;
+    int n; // 网格的大小
+public:
+    NeighborSum(vector<vector<int>>& grid) : grid(grid), n(grid.size()) {}
+
+    int adjacentSum(int value) {
+        int sum = 0;
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if (grid[i][j] == value) {
+                    // 检查并计算相邻元素的和
+                    sum += (i > 0 ? grid[i - 1][j] : 0);//上
+                    sum += (i < n - 1 ? grid[i + 1][j] : 0);//下
+                    sum += (j > 0 ? grid[i][j - 1] : 0);//左
+                    sum += (j < n - 1 ? grid[i][j + 1] : 0);//右
+                    return sum;
+                }
+            }
+        }
+        return 0; // 如果没有找到值，返回0
+    }
+
+    int diagonalSum(int value) {
+        int sum = 0;
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if (grid[i][j] == value) {
+                    // 检查并计算对角线元素的和
+                    sum += (i > 0 && j > 0 ? grid[i - 1][j - 1] : 0);//左上
+                    sum += (i > 0 && j < n - 1 ? grid[i - 1][j + 1] : 0);//右上
+                    sum += (i < n - 1 && j > 0 ? grid[i + 1][j - 1] : 0);//左下
+                    sum += (i < n - 1 && j < n - 1 ? grid[i + 1][j + 1] : 0);//右下
+                    return sum;
+                }
+            }
+        }
+        return 0; // 如果没有找到值，返回0
+    }
+};

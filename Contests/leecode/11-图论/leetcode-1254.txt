@@ -1,0 +1,45 @@
+解题思路：
+dfs将当前的格子置为-1 代表已经访问过了 遇到陆地 递归遍历四个方向是否能够形成闭环 
+主函数部分 遇到陆地 先假设该陆地是属于封闭的岛屿 将isclosed置为true 然后递归调用dfs 一旦dfs返回回来的isclosed是false 说明不是封闭的岛屿
+
+class Solution {
+    static constexpr int dir[4][2]={{0,-1},{0,1},{-1,0},{1,0}};
+    int n,m;
+
+public:
+    int closedIsland(vector<vector<int>>& grid) {
+        n=grid.size(),m=grid[0].size();
+        int res=0;
+        bool isClosed=false;
+        for(int i=0;i<n;++i){
+            for(int j=0;j<m;++j){
+                if(grid[i][j]==0)
+                {
+                    isClosed=true;
+                    dfs(grid,i,j,isClosed);
+                    if(isClosed)res++;
+                }
+            }
+        }
+        return res;
+    }
+
+    void dfs(vector<vector<int>>& grid,int x,int y,bool &isClosed)
+    {
+        grid[x][y]=-1;
+        for(int i=0;i<4;++i)
+        {
+            int nx=x+dir[i][0],ny=y+dir[i][1];
+            if(nx<0||nx>=n||ny<0||ny>=m)
+            {
+                isClosed=false;
+                continue;
+            }
+            if(grid[nx][ny]==0)
+            {
+                dfs(grid,nx,ny,isClosed);
+            }
+        }
+    }
+
+};

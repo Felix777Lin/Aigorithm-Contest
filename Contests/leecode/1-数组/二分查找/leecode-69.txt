@@ -1,0 +1,19 @@
+力扣-69-求x的算术平方根
+//原来二分查找还可以用来求算术平方根  妙啊 妙啊！！！
+class Solution {
+public:
+    int mySqrt(int x) {
+        int l=0,r=x,ans=-1;
+        while(l<=r)
+        {
+            long long mid=l+((r-l)>>1);
+            if(mid*mid<=x)
+            {
+                ans=mid;
+                l=mid+1;
+            }
+            else r=mid-1;
+        }
+        return ans;
+    }
+};

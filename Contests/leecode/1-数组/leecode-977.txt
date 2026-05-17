@@ -1,0 +1,33 @@
+力扣-977-有序数组的平方
+//双指针法 
+class Solution {
+public:
+    vector<int> sortedSquares(vector<int>& nums) {
+        vector<int> res(nums.size(), 0);
+        int i = 0, j = nums.size() - 1;
+        int it = j;
+        while (i <= j) {
+            if (nums[i] * nums[i] >= nums[j] * nums[j]) {
+                res[it--] = nums[i] * nums[i];
+                i++;
+            } else {
+                res[it--] = nums[j] * nums[j];
+                j--;
+            }
+        }
+        return res;
+    }
+};
+
+//（也可以遍历每个元素 将其平方后 sort一下） 
+class Solution {
+public:
+    vector<int> sortedSquares(vector<int>& nums) {
+        for(auto it:nums)
+        {
+            it*=it;
+        }
+        sort(nums.begin(),nums.end());
+        return nums;
+    }
+};

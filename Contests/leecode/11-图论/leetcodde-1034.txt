@@ -1,0 +1,40 @@
+力扣-1034-边界着色
+
+typedef pair<int,int>pii;
+class Solution {
+public:
+    vector<vector<int>> colorBorder(vector<vector<int>>& grid, int row, int col, int color) {
+        int m=grid.size(),n=grid[0].size();
+        vector<vector<bool>>vis(m,vector<bool>(n,false));
+        int orgincolor=grid[row][col];
+        vis[row][col]=true;
+        vector<pii>borders;
+        dfs(grid,row,col,vis,borders,orgincolor);
+        for(auto &[x,y]:borders)
+        {
+            grid[x][y]=color;
+        }
+        return grid;
+    }
+
+    void dfs(vector<vector<int>>& grid, int x, int y,vector<vector<bool>>&vis,vector<pii>&borders,int orgincolor)
+    {
+        int m=grid.size(),n=grid[0].size();
+        bool isBorder=false;
+        orgincolor=grid[x][y];
+        int dir[4][2]={-1,0,1,0,0,1,0,-1};
+        for(int i=0;i<4;++i)
+        {
+            int nx=x+dir[i][0],ny=y+dir[i][1];
+            if(!(nx>=0&&nx<m&&ny>=0&&ny<n&&grid[nx][ny]==orgincolor))isBorder=true;
+            else if(!vis[nx][ny])
+            {
+                vis[nx][ny]=true;
+                dfs(grid,nx,ny,vis,borders,orgincolor);
+            }
+        }
+        if(isBorder){
+            borders.emplace_back(x,y);
+        }
+    }
+};

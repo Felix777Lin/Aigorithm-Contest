@@ -1,0 +1,52 @@
+力扣-93-复原IP地址
+class Solution {
+private:
+    vector<string> res;
+    void backtracking(string& s, int idx, int point) {
+        // 递归终止条件
+        if (point == 3) {
+            if (isValid(s, idx, s.size() - 1)) {
+                res.push_back(s);
+            }
+            return;
+        }
+        // 递归单层逻辑
+        for (int i = idx; i < s.size(); ++i) {
+            if (isValid(s, idx, i)) {
+                s.insert(s.begin() + i + 1, '.');
+                point++;
+                backtracking(s, i + 2, point);
+                s.erase(s.begin() + i + 1);
+                point--;
+            }
+            else break;// 不合法，直接结束本层循环
+        }
+    }
+    // 字符串是否合法函数
+     bool isValid(const string& s, int start, int end) {
+        if (start > end) {
+            return false;
+        }
+        if (s[start] == '0' && start != end) { // 0开头的数字不合法
+                return false;
+        }
+        int num = 0;
+        for (int i = start; i <= end; i++) {
+            if (s[i] > '9' || s[i] < '0') { // 遇到非数字字符不合法
+                return false;
+            }
+            num = num * 10 + (s[i] - '0');
+            if (num > 255) { // 如果大于255了不合法
+                return false;
+            }
+        }
+        return true;
+    }
+
+public:
+    vector<string> restoreIpAddresses(string s) {
+        if (s.size() < 4 || s.size() > 12) return res;
+        backtracking(s, 0, 0);
+        return res;
+    }
+};

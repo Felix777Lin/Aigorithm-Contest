@@ -1,0 +1,1 @@
+{"name":"Local: C","url":"d:\\VS Code\\Template\\ATcoder\\428\\C.cpp","tests":[{"id":1760800425938,"input":"8\n1 (\n2\n1 (\n1 )\n2\n1 (\n1 )\n1 )","output":"No\nYes\nNo\nYes\nNo\nNo\nNo\nYes"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\VS Code\\Template\\ATcoder\\428\\C.cpp","group":"local","local":true}

@@ -1,0 +1,33 @@
+力扣-242-有效的字母异位词（学习哈希表的第一道题）
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+     int hash[26]={0};
+     for(int i=0;i<s.length();++i)
+     hash[s[i]-'a']++;
+     for(int i=0;i<t.length();++i)
+     hash[t[i]-'a']--;
+     for(int i=0;i<26;++i)
+     if(hash[i]!=0) return false;
+     return true;
+    }
+};
+
+无序map实现
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+        if (s.size() != t.size()) return false;
+        unordered_map<char, int> mp;
+        for (char c : s) {
+            mp[c]++;
+        }
+        for (char c : t) {
+            mp[c]--;
+        }
+        for (const auto& it : mp) {
+            if (it.second != 0) return false;
+        }
+        return true;
+    }
+};

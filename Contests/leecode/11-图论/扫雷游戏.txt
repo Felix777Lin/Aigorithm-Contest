@@ -1,0 +1,42 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int n,m; cin >> n >> m;
+    vector<vector<int>> grid(n,vector<int>(m));
+    vector<vector<int>> res(n,vector<int>(m,0));
+    for(int i=0;i<n;++i){
+        for(int j=0;j<m;++j){
+            char ch;
+            cin >> ch;
+            if(ch == '*') grid[i][j] = -1;
+            else grid[i][j] = 0;
+        }
+    }
+    int dir[8][2] = {{0,-1},{0,1},{-1,0},{1,0},{-1,-1},{1,-1},{-1,1},{1,1}};
+    for(int i=0;i<n;++i){
+        for(int j=0;j<m;++j){
+            if(grid[i][j] != -1) { // 检查当前位置是否不是地雷
+                int mines = 0;
+                for(int d=0;d<8;++d) {
+                    int nx = i + dir[d][0];
+                    int ny = j + dir[d][1];
+                    if(nx >= 0 && nx < n && ny >= 0 && ny < m && grid[nx][ny] == -1) {
+                        mines++;
+                    }
+                }
+                res[i][j] = mines;
+            } else {
+                res[i][j] = -1;
+            }
+        }
+    }
+    for(int i=0;i<n;++i){
+        for(int j=0;j<m;++j){
+            cout << res[i][j] << " ";
+        }
+        cout << "\n";
+    }
+    return 0;
+}

@@ -1,0 +1,42 @@
+
+class Solution {
+    //八个方向
+    static constexpr int dir[8][2] = { {-1,-1},{-1,0},{-1,1},{0,1},{1,1},{1,0},{1,-1},{0,-1} };
+    int m, n;
+public:
+    vector<vector<char>> updateBoard(vector<vector<char>>& board, vector<int>& click) {
+        m = board.size();
+        n = board[0].size();
+        if (board[click[0]][click[1]] != 'E') {
+            if (board[click[0]][click[1]] == 'M') {
+                board[click[0]][click[1]] = 'X';
+            }
+            return board;
+        }
+        dfs(board, click[0], click[1]);
+        return board;
+    }
+
+private:
+    void dfs(vector<vector<char>>& board, int i, int j) {
+        int cnt = 0;
+        for (int k = 0; k < 8; k++) {
+            int x = i + dir[k][0];
+            int y = j + dir[k][1];
+            if (x >= 0 && x < m && y >= 0 && y < n && board[x][y] == 'M')
+                cnt++;
+        }
+        if (cnt) {
+            board[i][j] = cnt + '0';
+            return;
+        } else
+            board[i][j] = 'B';
+        for (int k = 0; k < 8; k++) {
+            int x = i + dir[k][0];
+            int y = j + dir[k][1];
+            if (x >= 0 && x < m && y >= 0 && y < n && board[x][y] == 'E') {
+                dfs(board, x, y);
+            }
+        }
+    }
+};    

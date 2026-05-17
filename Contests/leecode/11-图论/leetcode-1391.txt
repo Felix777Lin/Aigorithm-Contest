@@ -1,0 +1,44 @@
+class Solution {
+public:
+    bool hasValidPath(vector<vector<int>>& grid) {
+		 vector<vector<int>> dir = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+		 int m=grid.size(),n=grid[0].size();
+		 //右 下 左 上
+		 vector<vector<bool>>canGo={
+           {},
+		   {true,false,true,false},//1号
+		   {false,true,false,true},//2
+		   {false,true,true,false},//3
+		   {true,true,false,false},//4
+		   {false,false,true,true},//5
+		   {true,false,false,true} //6
+		 };
+		 return dfs(grid,0,0,-1,dir,canGo);
+    }
+    private:
+    	bool dfs(vector<vector<int>>& grid,int x,int y,int prevdir,const vector<vector<int>>& dir,const vector<vector<bool>>& canGo)
+    	{
+    		int m=grid.size(),n=grid[0].size();
+    		//递归终止条件
+			if(x==m-1&&y==n-1)return true;
+			int cur=grid[x][y];
+			grid[x][y]=0;
+			for(int i=0;i<4;++i)
+			{
+				if(canGo[cur][i])
+				{
+					int nx=x+dir[i][0],ny=y+dir[i][1];
+					if(nx<0||nx>=m||ny<0||ny>=n)continue;
+					int next=grid[nx][ny];
+					if(next<1||next>6)continue;
+					if(canGo[next][(i+2)%4])
+					{
+					    if (dfs(grid, nx, ny, i, dir, canGo)) {
+                           return true;
+                    	}
+					}
+				}
+			}
+			return false;
+		}
+};

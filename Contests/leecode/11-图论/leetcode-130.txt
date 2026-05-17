@@ -1,0 +1,40 @@
+class Solution {
+    static constexpr int dir[4][2] = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+    int n, m;
+public:
+    void solve(vector<vector<char>>& grid) {
+        m = grid.size(), n = grid[0].size();
+        // 遍历四条边界，对边界上的 'O' 进行DFS
+        for (int i = 0; i < m; ++i) {
+            if (grid[i][0] == 'O') dfs(grid, i, 0);
+            if (grid[i][n - 1] == 'O') dfs(grid, i, n - 1);
+        }
+        for (int j = 0; j < n; ++j) {
+            if (grid[0][j] == 'O') dfs(grid, 0, j);
+            if (grid[m - 1][j] == 'O') dfs(grid, m - 1, j);
+            }
+        }
+        // 再次遍历矩阵，将 'O' 替换为 'X'，'A' 还原为 'O'
+        for (int i = 0; i < m; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if (grid[i][j] == 'O') {
+                    grid[i][j] = 'X';
+                } else if (grid[i][j] == 'A') {
+                    grid[i][j] = 'O';
+                }
+            }
+        }
+    }
+
+    void dfs(vector<vector<char>>& grid, int x, int y) {
+        if (x < 0 || x >= m || y < 0 || y >= n || grid[x][y] != 'O') {
+            return;
+        }
+        grid[x][y] = 'A'; // 标记为不会被包围
+        for (const auto& d : dir) {
+            int newX = x + d[0];
+            int newY = y + d[1];
+            dfs(grid, newX, newY);
+        }
+    }
+};

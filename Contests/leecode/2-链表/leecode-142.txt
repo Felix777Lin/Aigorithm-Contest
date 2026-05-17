@@ -1,0 +1,25 @@
+力扣-142-环形链表II（双指针实现）
+class Solution {
+public:
+    ListNode *detectCycle(ListNode *head) {
+        ListNode* fast=head;
+        ListNode* slow=head;
+        while(fast!=NULL&&fast->next!=NULL)
+        {
+            fast=fast->next->next;
+            slow=slow->next;
+            if(fast==slow)
+            {
+                ListNode* idx1=fast;
+                ListNode* idx2=head;
+                while(idx1!=idx2)
+                {
+                    idx1=idx1->next;
+                    idx2=idx2->next;
+                }
+                return idx1;
+            }
+        }
+        return NULL;
+    }
+};

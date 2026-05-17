@@ -1,0 +1,26 @@
+力扣-98-验证二叉搜索树
+
+class Solution {
+public:
+    TreeNode *pre = NULL; // 用于记录中序遍历中的前一个节点
+
+    bool isValidBST(TreeNode* root) {
+        if (!root) return true; // 如果当前节点为空，说明当前子树是BST
+
+        // 递归检查左子树是否为BST
+        bool left = isValidBST(root->left);
+
+        // 如果前一个节点不为空，并且前一个节点的值大于等于当前节点的值，
+        // 则不符合BST的性质，返回false[^4^][^10^]
+        if (pre != NULL && pre->val >= root->val) return false;
+
+        // 更新前一个节点为当前节点
+        pre = root;
+
+        // 递归检查右子树是否为BST
+        bool right = isValidBST(root->right);
+
+        // 左右子树都为BST时，当前树才是BST
+        return left && right;
+    }
+};

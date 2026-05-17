@@ -1,0 +1,34 @@
+class Solution {
+    int dir[4][2]={-1,0,1,0,0,-1,0,1};
+    int m,n;
+public:
+    int nearestExit(vector<vector<char>>& maze, vector<int>& entrance) {
+        m=maze.size(),n=maze[0].size();
+        //创建一个队列 存放一组三元组 分别是二维坐标和距离出口最短距离
+        queue<tuple<int,int,int>>que;
+        //将入口入队 并且将入口修改为墙 ‘+’ 代表已访问
+        que.emplace(emplace[0],entrance[1],0);
+        maze[emplace[0]][emplace[1]]='+';
+        while(!que.empty())
+        {
+            auto [cx,cy,d]=que.front();
+            que.pop();
+            for(int i=0;i<4;++i)
+            { 
+                int nx=cx+dir[i][0];
+                int ny=cy+dir[i][1];
+                if(nx>=0&&nx<m&&ny>=0&&ny<n&&maze[nx][ny]=='.')
+                {
+                    if(nx==0||nx==m-1||ny==0||ny==n-1){
+                        return d+1;
+                    }
+                    //否则代表新坐标是空格子但不是出口
+                    //继续将该格子修改为墙 并且入队
+                    maze[nx][ny]='+';
+                    que.emplace(nx,ny,d+1);
+                }
+            }
+        }
+        return -1;
+    }
+};

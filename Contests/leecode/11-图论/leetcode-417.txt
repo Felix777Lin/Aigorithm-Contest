@@ -1,0 +1,42 @@
+class Solution {
+    static constexpr int dir[4][2] = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};
+    int m, n;
+public:
+    vector<vector<int>> pacificAtlantic(vector<vector<int>>& grid) {
+        m = grid.size(), n = grid[0].size();
+        vector<vector<bool>> border1(m, vector<bool>(n, false));
+        vector<vector<bool>> border2(m, vector<bool>(n, false));
+        vector<vector<int>> res;
+        // 左右边界开始
+        for (int i = 0; i < m; ++i) {
+            dfs(grid, border1, i, 0);
+            dfs(grid, border2, i, n - 1);
+        }
+        // 上下边界开始
+        for (int j = 0; j < n; ++j) {
+            dfs(grid, border1, 0, j);
+            dfs(grid, border2, m - 1, j);
+        }
+        for (int i = 0; i < m; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if (border1[i][j] && border2[i][j]) {
+                    res.push_back({i, j});
+                }
+            }
+        }
+        return res;
+    }
+
+private:
+    void dfs(vector<vector<int>>& grid, vector<vector<bool>>& vis, int x, int y) {
+        if (vis[x][y]) return;
+        vis[x][y] = true;
+        for (int i = 0; i < 4; ++i) {
+            int nx = x + dir[i][0], ny = y + dir[i][1];
+            if (nx < 0 || nx >= m || ny < 0 || ny >= n) continue;
+            // 从低到高遍历
+            if (grid[x][y] > grid[nx][ny]) continue;
+            dfs(grid, vis, nx, ny);
+        }
+    }
+};

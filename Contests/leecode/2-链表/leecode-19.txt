@@ -1,0 +1,38 @@
+力扣-19-删除链表的倒数第N个结点
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* removeNthFromEnd(ListNode* head, int n) {
+        // 定义一个虚拟头结点
+        ListNode* dummyHead=new ListNode(0);
+        dummyHead->next=head;
+        ListNode* fast=dummyHead;
+        ListNode* slow=dummyHead;
+        // 然后fast指针走n步
+        while(n--&&fast!=NULL)
+        {
+            fast=fast->next;
+        }
+        // fast指针再多走一步
+        fast=fast->next;
+        // fast指针走n+1步后 快指针走一步 然后慢指针再走一步 直到快指针遇到NULL了 那么此时慢指针指向待删除结点的前一个位置
+        while(fast!=NULL)
+        {
+            fast=fast->next;
+            slow=slow->next;
+        }
+//while循环结束之后 慢指针当前指向要删除的结点的前一个结点
+        //断链操作
+        slow->next=slow->next->next;
+        return dummyHead->next;
+    }
+};

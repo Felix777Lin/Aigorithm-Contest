@@ -1,0 +1,20 @@
+力扣-面试题 02.07-链表相交
+class Solution {
+public:
+    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
+        // 特判 如果两个链表中有一个是空的 那就不可能相交
+        if(!headA||!headB) return nullptr;
+        ListNode* fast=headA;
+        ListNode* slow=headB;
+// 如果 fast 到达链表 A 的末尾（即 fast == nullptr），则将 fast 指向链表 B 的头节点。
+// 如果 slow 到达链表 B 的末尾（即 slow == nullptr），则将 slow 指向链表 A 的头节点。
+// 如果 fast 和 slow 指向同一个节点，则说明找到了交点，返回该节点。
+// 如果 fast 和 slow 都遍历完两个链表仍未相遇，则说明两个链表没有交点，最终返回 nullptr
+        while(fast!=slow)
+        {
+            fast=fast==nullptr? headB:fast->next;
+            slow=slow==nullptr? headA:slow->next;
+        }
+        return fast;
+    }
+};
