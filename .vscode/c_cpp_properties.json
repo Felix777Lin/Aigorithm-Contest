@@ -10,7 +10,7 @@
                 "UNICODE",
                 "_UNICODE"
             ],
-            "compilerPath": "D:/VS Code/mingw/mingw64/bin/gcc.exe",
+            "compilerPath": "D:/VSCode/mingw/mingw64/bin/gcc.exe",
             "cStandard": "c11",
             "cppStandard": "c++23",
             "intelliSenseMode": "gcc-x64"
