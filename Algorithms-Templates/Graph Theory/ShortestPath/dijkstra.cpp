@@ -3,7 +3,7 @@ using namespace std;
 typedef long long ll;
 const ll INF = 1e18;
 
-// ===================== Dijkstra 单源最短路（标准版）=====================
+// ===================== Dijkstra 单源最短路）=====================
 vector<ll> dijkstra(int st, int n, vector<vector<pair<int, ll>>> &g)
 {
     vector<ll> dist(n, INF);
