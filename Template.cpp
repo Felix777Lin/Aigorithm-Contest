@@ -1,3 +1,5 @@
+// 算法模板
+//  （1）
 #include <bits/stdc++.h>
 using namespace std;
 typedef long long ll;
@@ -14,29 +16,25 @@ int main()
     return 0;
 }
 
-// #include<bits/stdc++.h>
-// using namespace std;
-// typedef long long LL;
+// （2）
+// #define DEBUG
 
-// //#define DEBUG
+int main()
+{
+    auto start_clock = chrono::high_resolution_clock::now();
 
-// int main()
-// {
-//     auto start_clock = chrono::high_resolution_clock::now();
+    ios::sync_with_stdio(false), cin.tie(nullptr);
+    int t;
+    cin >> t;
+    while (t--)
+    {
+    }
 
-//     ios::sync_with_stdio(false), cin.tie(nullptr);
-//     int t;
-//     cin >> t;
-//     while (t--)
-//     {
+#ifdef DEBUG
+    cerr << "\nTime consumed: "
+         << chrono::duration_cast<chrono::milliseconds>(chrono::high_resolution_clock::now() - start_clock).count()
+         << " ms" << endl;
+#endif
 
-//     }
-
-// #ifdef DEBUG
-//     cerr << "\nTime consumed: "
-//          << chrono::duration_cast<chrono::milliseconds>(chrono::high_resolution_clock::now() - start_clock).count()
-//          << " ms" << endl;
-// #endif
-
-//     return 0;
-// }
+    return 0;
+}

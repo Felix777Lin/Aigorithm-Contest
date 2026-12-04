@@ -8,7 +8,6 @@
 Contests/
 ├── ATcoder/        # AtCoder 比赛题解
 ├── CodeForces/     # Codeforces 比赛题解
-├── leecode/        # LeetCode 刷题记录
 └── 洛谷/           # 洛谷 OJ 题解
 
 Aigorithms-Templates/

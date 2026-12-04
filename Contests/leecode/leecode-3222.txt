@@ -1,7 +1,0 @@
-力扣打卡-3222-求硬币游戏的赢家
-class Solution {
-public:
-    string losingPlayer(int x, int y) {
-       return min(x,y/4)%2==1 ? "Alice":"Bob";
-    }
-};
