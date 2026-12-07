@@ -1,10 +1,10 @@
-## 题目编号 / 题目名称
+# Codeforces// 
 
 原题链接：[Problem - 题目编号 - 来源](https://)
 
 ```meta
-difficulty: 
-tags: 
+difficulty: 800
+tags: 模拟。构造
 ```
 
 ## 题意
