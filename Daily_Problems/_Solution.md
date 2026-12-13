@@ -4,7 +4,7 @@
 
 ```meta
 difficulty: 800
-tags: 模拟。构造
+tags: 模拟，构造
 ```
 
 ## 题意
