@@ -1,6 +1,6 @@
 # Codeforces// 
 
-原题链接：[Problem - 题目编号 - 来源](https://)
+原题链接：
 
 ```meta
 difficulty: 800
